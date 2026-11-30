@@ -11,7 +11,7 @@ function numberFromEnv(name: string, fallback: number): number {
 }
 
 const port = numberFromEnv("LIVE_SERVICE_PORT", 8080);
-const pollIntervalMs = numberFromEnv("LIVE_POLL_INTERVAL_MS", 60_000);
+const pollIntervalMs = numberFromEnv("LIVE_POLL_INTERVAL_MS", 15_000);
 const maxApiCallsPerDay = numberFromEnv("LIVE_API_BUDGET_DAILY", 1_000);
 const maxConnections = numberFromEnv("LIVE_MAX_CONNECTIONS", 500);
 const maxSubscriptions = numberFromEnv("LIVE_MAX_FIXTURES_PER_CONNECTION", 10);

@@ -2,14 +2,14 @@
 
 `LiveGamePoller` maintains one shared upstream polling loop for all subscribers. The poller fetches the live fixture list once per cycle and fetches events/statistics once per watched fixture, then broadcasts each snapshot to every subscriber watching that fixture.
 
-The default configuration polls once per minute, includes fixture events and statistics, keeps live odds disabled, and reserves part of the 7,500-request daily allowance through a 6,000-call live-service budget. Enable odds explicitly only when needed:
+The default configuration polls every 15 seconds, includes fixture events and statistics, keeps live odds disabled, and reserves part of the 7,500-request daily allowance through a 6,000-call live-service budget. Enable odds explicitly only when needed:
 
 ```ts
 import { LiveGamePoller } from "@/api/live";
 
 const livePoller = new LiveGamePoller({
   includeOdds: true,
-  pollIntervalMs: 60_000,
+  pollIntervalMs: 15_000,
 });
 ```
 

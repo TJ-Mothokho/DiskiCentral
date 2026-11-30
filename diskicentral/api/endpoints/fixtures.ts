@@ -90,7 +90,19 @@ const getCachedHistoricalFixtures = unstable_cache(
 const getCachedMatchFixture = unstable_cache(
   requestFixtures,
   ["fixtures", "match-detail"],
-  { revalidate: 60 },
+  { revalidate: 15 },
+);
+
+const getCachedDateFixtures = unstable_cache(
+  requestFixtures,
+  ["fixtures", "match-centre-date"],
+  { revalidate: 15 },
+);
+
+const getCachedFinishedFixtures = unstable_cache(
+  requestFixtures,
+  ["fixtures", "finished"],
+  { revalidate: 60 * 60 * 24 },
 );
 
 export async function getFixtures(
@@ -98,6 +110,15 @@ export async function getFixtures(
 ): Promise<FixturesResponse> {
   if (params.id !== undefined) {
     return getCachedMatchFixture(params);
+  }
+
+  // Live/day queries revalidate at the requested cadence. Terminal-only result
+  // queries can be retained for a day, including after extra time or penalties.
+  if (params.date !== undefined) {
+    if (params.status && /^(FT|AET|PEN)(?:,(?:FT|AET|PEN))*$/.test(params.status)) {
+      return getCachedFinishedFixtures(params);
+    }
+    return getCachedDateFixtures(params);
   }
 
   const historicalQuery =
@@ -215,9 +236,21 @@ const getCachedFixtureEvents = unstable_cache(
   { revalidate: 60 },
 );
 
+const getCachedLiveFixtureEvents = unstable_cache(
+  (params: GetFixtureEventsParams) => request<EventsResponse>("fixtures/events", {
+    fixture: params.fixture,
+    team: params.team,
+    player: params.player,
+    type: params.type,
+  }),
+  ["fixtures", "events", "live"],
+  { revalidate: 15 },
+);
+
 export async function getFixtureEvents(
   params: GetFixtureEventsParams,
 ): Promise<EventsResponse> {
+  if (params.fixture > 0) return getCachedLiveFixtureEvents(params);
   return getCachedFixtureEvents(params);
 }
 

@@ -24,7 +24,7 @@ export const apiFootballLiveGameDataSource: LiveGameDataSource = {
 };
 
 export interface LiveGamePollerOptions {
-  /** Default 60 seconds; the endpoint-level caches still prevent duplicate upstream calls. */
+  /** Default 15 seconds; the endpoint-level caches still prevent duplicate upstream calls. */
   pollIntervalMs?: number;
   /** Events are always collected; statistics are optional to protect the daily quota. */
   includeStatistics?: boolean;
@@ -68,7 +68,7 @@ export class LiveGamePoller {
     } = {},
   ) {
     this.options = {
-      pollIntervalMs: options.pollIntervalMs ?? 60_000,
+      pollIntervalMs: options.pollIntervalMs ?? 15_000,
       includeStatistics: options.includeStatistics ?? true,
       includeOdds: options.includeOdds ?? false,
       maxApiCallsPerDay: options.maxApiCallsPerDay ?? 6_000,
