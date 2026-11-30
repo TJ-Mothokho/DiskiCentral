@@ -24,7 +24,7 @@ export function MatchLineups({
                 />
                 <div>
                   <h3 className="font-semibold text-primary">
-                    {lineup.team.name}
+                    <Link href={`/teams/${lineup.team.id}`} className="hover:underline">{lineup.team.name}</Link>
                   </h3>
                   <p className="text-xs text-secondary">
                     {lineup.formation ?? "Formation unavailable"}

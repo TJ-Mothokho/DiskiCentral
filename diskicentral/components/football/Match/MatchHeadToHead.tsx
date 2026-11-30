@@ -81,13 +81,13 @@ export function MatchHeadToHead({
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <img src={meeting.teams.home.logo} alt="" className="h-7 w-7 object-contain" />
-                      <span className="truncate text-secondary">{meeting.teams.home.name}</span>
+                      <Link href={`/teams/${meeting.teams.home.id}`} onClick={(event) => event.stopPropagation()} className="truncate text-secondary hover:underline">{meeting.teams.home.name}</Link>
                       <span className="text-secondary">v</span>
-                      <span className="truncate text-secondary">{meeting.teams.away.name}</span>
+                      <Link href={`/teams/${meeting.teams.away.id}`} onClick={(event) => event.stopPropagation()} className="truncate text-secondary hover:underline">{meeting.teams.away.name}</Link>
                       <img src={meeting.teams.away.logo} alt="" className="h-7 w-7 object-contain" />
                     </div>
                     <p className="mt-2 text-xs text-secondary">
-                      {meeting.league.name} · {formatMatchDate(meeting.fixture.date)}
+                      <Link href={`/leagues/${meeting.league.id}`} onClick={(event) => event.stopPropagation()} className="hover:underline">{meeting.league.name}</Link> · {formatMatchDate(meeting.fixture.date)}
                     </p>
                   </div>
                   <div className="text-right">

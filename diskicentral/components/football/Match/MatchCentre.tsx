@@ -82,7 +82,10 @@ export function MatchCentre({
     }));
   }, [initialFixture]);
 
-  const handleEnded = useCallback(() => setLiveEnded(true), []);
+  const handleEnded = useCallback(() => {
+    setLiveEnded(true);
+    router.refresh();
+  }, [router]);
   const handleSnapshotData = useCallback((snapshot: LiveGameSnapshot) => {
     setLiveData((current) => ({
       serverFixture: initialFixture,

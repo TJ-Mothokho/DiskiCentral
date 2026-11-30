@@ -5,6 +5,7 @@ import { SectionHeading } from "@/components/football/Primitives";
 import { formatMatchDate, formatMatchTime, formatRoundLabel, formatSeasonLabel } from "@/lib/football";
 import { MatchHeadToHead } from "./MatchHeadToHead";
 import { MatchPredictionSummary } from "./MatchPredictionSummary";
+import Link from "next/link";
 
 export function MatchPreMatchOverview({
   fixture,
@@ -58,7 +59,7 @@ export function MatchPreMatchOverview({
               />
             )}
             <div>
-              <h3 className="font-semibold text-primary">{fixture.league.name}</h3>
+              <h3 className="font-semibold text-primary"><Link href={`/leagues/${fixture.league.id}`} className="hover:underline">{fixture.league.name}</Link></h3>
               {fixture.league.country && (
                 <p className="mt-1 text-xs text-secondary">
                   {fixture.league.country}
@@ -121,7 +122,7 @@ export function MatchPreMatchOverview({
                     <div className="min-w-0 flex-1">
                       <p className="eyebrow">{side} team</p>
                       <h3 className="truncate font-semibold text-primary">
-                        {team.name}
+                        <Link href={`/teams/${team.id}`} className="hover:underline">{team.name}</Link>
                       </h3>
                     </div>
                     <strong className="font-mono text-2xl text-primary">

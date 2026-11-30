@@ -31,7 +31,7 @@ export function MatchHeader({
   return (
     <div className="detail-hero">
       <p className="eyebrow">
-        {fixture.league.name} · {formatSeasonLabel(fixture.league.season)} - {formatRoundLabel(fixture.league.round) || "Match centre"}
+        <Link href={`/leagues/${fixture.league.id}`} className="hover:underline">{fixture.league.name}</Link> · {formatSeasonLabel(fixture.league.season)} - {formatRoundLabel(fixture.league.round) || "Match centre"}
       </p>
       <div className="mt-7 grid items-center gap-5 sm:grid-cols-[1fr_auto_1fr]">
         <Link href={`/teams/${fixture.teams.home.id}`} className="flex items-center gap-3 rounded-xl transition-opacity hover:opacity-80 sm:flex-col sm:justify-center">

@@ -6,6 +6,7 @@ import type {
   PredictionRecord,
 } from "@/api/types/predictions.response";
 import type { Fixture } from "@/api/types/fixtures.response";
+import Link from "next/link";
 import { EmptyState, SectionHeading } from "@/components/football/Primitives";
 import { MatchPredictionSummary, parsePredictionPercent } from "./MatchPredictionSummary";
 
@@ -95,9 +96,9 @@ export function MatchPredictions({
           />
           <div className="detail-panel">
             <div className="mb-5 grid grid-cols-[1fr_auto_1fr] gap-3 text-xs font-semibold text-secondary">
-              <span className="truncate">{fixture.teams.home.name}</span>
+              <Link href={`/teams/${fixture.teams.home.id}`} className="truncate hover:underline">{fixture.teams.home.name}</Link>
               <span>Metric</span>
-              <span className="truncate text-right">{fixture.teams.away.name}</span>
+              <Link href={`/teams/${fixture.teams.away.id}`} className="truncate text-right hover:underline">{fixture.teams.away.name}</Link>
             </div>
             <div className="space-y-5">
               {teamComparisons.map((item) => (

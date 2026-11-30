@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Fixture } from "@/api/types/fixtures.response";
 import type { StandingRow } from "@/api/types/standings.response";
-import { EmptyState, SectionHeading } from "@/components/football/Primitives";
+import { EmptyState } from "@/components/football/Primitives";
 
 export function MatchLeagueTable({
   fixture,
@@ -15,10 +15,10 @@ export function MatchLeagueTable({
 
   return (
     <section>
-      <SectionHeading
-        eyebrow={`${fixture.league.name} · ${fixture.league.season}`}
-        title="League table"
-      />
+      <div className="mb-5">
+        <Link href={`/leagues/${fixture.league.id}`} className="eyebrow hover:underline">{fixture.league.name} · {fixture.league.season}</Link>
+        <h2 className="mt-2 text-2xl font-bold tracking-[-0.04em] text-primary">League table</h2>
+      </div>
       {rows.length ? (
         <div className="detail-panel overflow-x-auto">
           <table className="data-table min-w-[760px]">

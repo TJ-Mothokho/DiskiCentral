@@ -37,7 +37,15 @@ export function LiveMatchSubscription({
     const connect = () => {
       if (disposed || !url) return;
       setConnectionState(reconnectAttempt.current > 0 ? "temporarily_unavailable" : "connecting");
-      socket = new WebSocket(url);
+      try {
+        socket = new WebSocket(url);
+      } catch {
+        setConnectionState("temporarily_unavailable");
+        reconnectAttempt.current = Math.min(reconnectAttempt.current + 1, 8);
+        const baseDelay = Math.min(30_000, 1_000 * 2 ** reconnectAttempt.current);
+        reconnectTimer.current = setTimeout(connect, baseDelay + Math.floor(Math.random() * 500));
+        return;
+      }
 
       socket.addEventListener("open", () => {
         if (disposed) return;

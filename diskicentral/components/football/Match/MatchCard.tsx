@@ -13,26 +13,26 @@ export function MatchCard({ fixture }: { fixture: Fixture }) {
   const finished = isFinishedFixture(fixture);
 
   return (
-    <Link href={`/matches/${fixture.fixture.id}`} className="match-card group">
+    <article className="match-card group relative">
       <div className="match-card__meta">
-        <span className="inline-flex items-center gap-1.5">
+        <Link href={`/leagues/${fixture.league.id}`} className="relative z-10 inline-flex items-center gap-1.5 hover:underline">
           <img
             src={fixture.league.logo}
             alt=""
             className="h-4 w-4 object-contain"
           />
           {fixture.league.name}
-        </span>
+        </Link>
         <span>{formatMatchDate(fixture.fixture.date)}</span>
       </div>
       <div className="match-card__teams">
         <div className="min-w-0">
-          <p className="truncate font-semibold text-primary">
+          <Link href={`/teams/${fixture.teams.home.id}`} className="relative z-10 block truncate font-semibold text-primary hover:underline">
             {fixture.teams.home.name}
-          </p>
-          <p className="mt-1 truncate text-sm text-secondary">
+          </Link>
+          <Link href={`/teams/${fixture.teams.away.id}`} className="relative z-10 mt-1 block truncate text-sm text-secondary hover:underline">
             {fixture.teams.away.name}
-          </p>
+          </Link>
         </div>
         <div className="text-right">
           <p
@@ -47,9 +47,10 @@ export function MatchCard({ fixture }: { fixture: Fixture }) {
           </p>
         </div>
       </div>
-      <span className="match-card__arrow" aria-hidden="true">
+      <Link href={`/matches/${fixture.fixture.id}`} aria-label={`${fixture.teams.home.name} versus ${fixture.teams.away.name} match centre`} className="absolute inset-0 rounded-[inherit] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" />
+      <span className="pointer-events-none relative z-[1] match-card__arrow" aria-hidden="true">
         →
       </span>
-    </Link>
+    </article>
   );
 }
