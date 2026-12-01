@@ -7,8 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "live:dev": "tsx watch live-service/server.ts",
-    "live:start": "tsx live-service/server.ts",
+    "live:dev": "node --env-file=.env.live --import tsx --watch live-service/server.ts",
+    "live:start": "node --env-file=.env.live --import tsx live-service/server.ts",
     "test": "vitest run"
   },
   "dependencies": {
